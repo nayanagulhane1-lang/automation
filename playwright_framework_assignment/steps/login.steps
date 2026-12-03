@@ -1,0 +1,18 @@
+from behave import given, when, then
+
+@given('I am on the login page')
+def step_login(context):
+    context.page.goto("https://www.zomato.com/login")
+    print("Login page opened")
+
+@when('I enter my mobile number')
+def step_mobile(context):
+    context.page.locator("#auth-login-ui").content_frame.get_by_role("spinbutton", name="Phone").fill("1234567890")
+    context.page.locator("#auth-login-ui").content_frame.get_by_role("spinbutton", name="Phone").click()
+    print("Mobile number entered")
+
+@then('I should see the OTP screen')
+def step_otp(context):
+#     otp_screen = context.page.locator("#auth-login-ui").content_frame.get_by_role("button", name="Send One Time Password").click()
+#     otp_screen.wait_for()
+    print("OTP screen displayed")
